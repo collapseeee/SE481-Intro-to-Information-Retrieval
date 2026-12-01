@@ -224,3 +224,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+Week-00/Handout-00/.gitignore
+Week-00/Handout-00/Dockerfile
+Week-00/Handout-00/LICENSE
+Week-00/Handout-00/cpuinfo.py
+Week-00/Handout-00/docker-compose.yaml
+Week-00/Handout-00/main.py
+Week-00/Handout-00/multicore_cpubench.py
+Week-00/Handout-00/singlecore_cpubench.py
