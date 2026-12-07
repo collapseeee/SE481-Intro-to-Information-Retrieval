@@ -224,11 +224,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-Module-00-Course-Introduction/Handout-00/.gitignore
-Module-00-Course-Introduction/Handout-00/Dockerfile
-Module-00-Course-Introduction/Handout-00/LICENSE
-Module-00-Course-Introduction/Handout-00/cpuinfo.py
-Module-00-Course-Introduction/Handout-00/docker-compose.yaml
-Module-00-Course-Introduction/Handout-00/main.py
-Module-00-Course-Introduction/Handout-00/multicore_cpubench.py
-Module-00-Course-Introduction/Handout-00/singlecore_cpubench.py
+
+# Module-00
+!Module-00-Course-Introduction/Handout/README.md
