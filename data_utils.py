@@ -36,17 +36,12 @@ def parse_data_column(data_source, data_column):
     cleaned_data = get_and_clean_data(data_source, data_column)
     cleaned_data = simple_tokenize(cleaned_data)
     cleaned_data = drop_stopwords(cleaned_data)
-    # cleaned_data = stem_words(cleaned_data) # skip stemming for this assignment
     return cleaned_data
 
 def get_query_map(word_list, data):
-    ps = PorterStemmer()
-    stemmed_word_list = word_list
-    stemmed_word_list = stemmed_word_list.apply(lambda s: np.unique([ps.stem(word) for word in s]))
-
     query_map = pd.DataFrame(data.apply(
         lambda line: [1
                       if np.all([word in line for word in line_word])
                       else 0 for line_word in word_list]).values.tolist(),
-                             columns=[' '.join(d) for d in stemmed_word_list])
+                             columns=[' '.join(d) for d in word_list])
     return query_map
