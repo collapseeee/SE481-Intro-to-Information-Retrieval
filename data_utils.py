@@ -1,11 +1,17 @@
+import re
+
 import numpy as np
 import pandas as pd
 import string
 import nltk
+from nltk import word_tokenize
+from sklearn.feature_extraction.text import CountVectorizer
+
 nltk.download('stopwords')
 from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer
 
+# Module 01
 def get_and_clean_data(data_source, data_column):
     data = pd.read_csv(data_source) # 'resource/software_developer_united_states_1971_20191023_1.csv'
     description = data[data_column] # 'job_description'
@@ -31,7 +37,6 @@ def stem_words(data):
     cleaned_data = data.apply(lambda s: np.unique([ps.stem(word) for word in s]))
     return cleaned_data
 
-# Stem the word before do a comparison with parsed data.
 def parse_data_column(data_source, data_column):
     cleaned_data = get_and_clean_data(data_source, data_column)
     cleaned_data = simple_tokenize(cleaned_data)
@@ -45,3 +50,46 @@ def get_query_map(word_list, data):
                       else 0 for line_word in word_list]).values.tolist(),
                              columns=[' '.join(d) for d in word_list])
     return query_map
+
+# Module #03
+def create_stem_cache(cleaned_description):
+    tokenized_description = cleaned_description.apply(lambda s: word_tokenize(s))
+    concated = np.unique(np.concatenate([s for s in tokenized_description.values]))
+    stem_cache = {}
+    ps = PorterStemmer()
+    for s in concated:
+        stem_cache[s] = ps.stem(s)
+    return stem_cache
+
+def create_custom_preprocessor(stop_dict, stem_cache):
+    def custom_preprocessor(s):
+        ps = PorterStemmer()
+        s = re.sub(r'[^A-Za-z]', ' ', s)
+        s = re.sub(r'\s+', ' ', s)
+        s = word_tokenize(s)
+        s = [ss for ss in s if ss not in stop_dict]
+        s = [word for word in s if len(word) > 2]
+        s = [stem_cache[w] if w in stem_cache else ps.stem(w) for w in s]
+        s = ' '.join(s)
+        return s
+    return custom_preprocessor
+
+def sk_vectorize(texts, cleaned_description, stop_dict, stem_cache):
+    my_custom_preprocessor = create_custom_preprocessor(stop_dict, stem_cache)
+    vectorizer = CountVectorizer(preprocessor=my_custom_preprocessor)
+    vectorizer.fit(cleaned_description)
+    query = vectorizer.transform(texts)
+    print(query)
+    print(vectorizer.inverse_transform(query))
+
+def bigram_vectorize(cleaned_description, stop_dict, stem_cache):
+    my_custom_preprocessor = create_custom_preprocessor(stop_dict, stem_cache)
+    bigram_vectorizer = CountVectorizer(preprocessor=my_custom_preprocessor, ngram_range=(1, 2))
+    bigram_vectorizer.fit(cleaned_description)
+    print(len(bigram_vectorizer.get_feature_names_out()))
+
+def trigram_vectorize(cleaned_description, stop_dict, stem_cache):
+    my_custom_preprocessor = create_custom_preprocessor(stop_dict, stem_cache)
+    bigram_vectorizer = CountVectorizer(preprocessor=my_custom_preprocessor, ngram_range=(1, 3))
+    bigram_vectorizer.fit(cleaned_description)
+    print(len(bigram_vectorizer.get_feature_names_out()))
