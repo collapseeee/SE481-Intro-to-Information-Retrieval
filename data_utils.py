@@ -1,4 +1,5 @@
 import re
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -12,8 +13,22 @@ from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer
 
 # Module 01
-def get_and_clean_data(data_source, data_column):
-    data = pd.read_csv(data_source) # 'resource/software_developer_united_states_1971_20191023_1.csv'
+BASE_DIR = Path(__file__).resolve().parent
+DEFAULT_DATA_SOURCE = BASE_DIR / 'resource' / 'software_developer_united_states_1971_20191023_1.csv'
+DEFAULT_DATA_COLUMN = 'job_description'
+
+def get_and_clean_data(
+        data_source=DEFAULT_DATA_SOURCE,
+        data_column=DEFAULT_DATA_COLUMN
+):
+    # Callback function for works that are older than Assignment 2
+    path = Path(data_source)
+    if not path.exists():
+        # Try relative to SE481/
+        alt_path = BASE_DIR / data_source
+        if alt_path.exists():
+            path = alt_path
+    data = pd.read_csv(path) # 'resource/software_developer_united_states_1971_20191023_1.csv'
     description = data[data_column] # 'job_description'
 
     # Clean the data by removing punctuation => converting to lowercase => removing extra whitespace => removing duplicate
@@ -37,7 +52,10 @@ def stem_words(data):
     cleaned_data = data.apply(lambda s: np.unique([ps.stem(word) for word in s]))
     return cleaned_data
 
-def parse_data_column(data_source, data_column):
+def parse_data_column(
+        data_source=DEFAULT_DATA_SOURCE,
+        data_column=DEFAULT_DATA_COLUMN
+):
     cleaned_data = get_and_clean_data(data_source, data_column)
     cleaned_data = simple_tokenize(cleaned_data)
     cleaned_data = drop_stopwords(cleaned_data)
