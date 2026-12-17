@@ -69,7 +69,7 @@ def get_query_map(word_list, data):
                              columns=[' '.join(d) for d in word_list])
     return query_map
 
-# Module #03
+# Module 03
 def create_stem_cache(cleaned_description):
     tokenized_description = cleaned_description.apply(lambda s: word_tokenize(s))
     concated = np.unique(np.concatenate([s for s in tokenized_description.values]))
