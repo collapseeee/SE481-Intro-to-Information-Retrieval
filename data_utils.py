@@ -113,9 +113,11 @@ def bigram_vectorize(cleaned_description, stop_dict, stem_cache):
     bigram_vectorizer = CountVectorizer(preprocessor=my_custom_preprocessor, ngram_range=(1, 2))
     bigram_vectorizer.fit(cleaned_description)
     print(len(bigram_vectorizer.get_feature_names_out()))
+    print(bigram_vectorizer.get_feature_names_out()[:20])
 
 def trigram_vectorize(cleaned_description, stop_dict, stem_cache):
     my_custom_preprocessor = create_custom_preprocessor(stop_dict, stem_cache)
-    bigram_vectorizer = CountVectorizer(preprocessor=my_custom_preprocessor, ngram_range=(1, 3))
-    bigram_vectorizer.fit(cleaned_description)
-    print(len(bigram_vectorizer.get_feature_names_out()))
+    trigram_vectorizer = CountVectorizer(preprocessor=my_custom_preprocessor, ngram_range=(1, 3))
+    trigram_vectorizer.fit(cleaned_description)
+    print(len(trigram_vectorizer.get_feature_names_out()))
+    print(trigram_vectorizer.get_feature_names_out()[:20])
