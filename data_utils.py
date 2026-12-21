@@ -6,7 +6,7 @@ import pandas as pd
 import string
 import nltk
 from nltk import word_tokenize
-from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 
 nltk.download('stopwords')
 from nltk.corpus import stopwords
@@ -108,6 +108,13 @@ def sk_vectorize(texts, cleaned_description, stop_dict, stem_cache):
     print(query)
     print(vectorizer.inverse_transform(query))
 
+def get_vectorizer(cleaned_description, stop_dict, stem_cache):
+    my_custom_preprocessor = create_custom_preprocessor(stop_dict, stem_cache)
+    vectorizer = CountVectorizer(preprocessor=my_custom_preprocessor)
+    vectorizer.fit(cleaned_description)
+    return vectorizer
+
+
 def bigram_vectorize(cleaned_description, stop_dict, stem_cache):
     my_custom_preprocessor = create_custom_preprocessor(stop_dict, stem_cache)
     bigram_vectorizer = CountVectorizer(preprocessor=my_custom_preprocessor, ngram_range=(1, 2))
@@ -115,9 +122,21 @@ def bigram_vectorize(cleaned_description, stop_dict, stem_cache):
     print(len(bigram_vectorizer.get_feature_names_out()))
     print(bigram_vectorizer.get_feature_names_out()[:20])
 
+def get_bigram_vectorizer(cleaned_description, stop_dict, stem_cache):
+    my_custom_preprocessor = create_custom_preprocessor(stop_dict, stem_cache)
+    bigram_vectorizer = CountVectorizer(preprocessor=my_custom_preprocessor, ngram_range=(1, 2))
+    bigram_vectorizer.fit(cleaned_description)
+    return bigram_vectorizer
+
 def trigram_vectorize(cleaned_description, stop_dict, stem_cache):
     my_custom_preprocessor = create_custom_preprocessor(stop_dict, stem_cache)
     trigram_vectorizer = CountVectorizer(preprocessor=my_custom_preprocessor, ngram_range=(1, 3))
     trigram_vectorizer.fit(cleaned_description)
     print(len(trigram_vectorizer.get_feature_names_out()))
     print(trigram_vectorizer.get_feature_names_out()[:20])
+
+def get_tfidf_vectorizer(cleaned_description, stop_dict, stem_cache):
+    my_custom_preprocessor = create_custom_preprocessor(stop_dict, stem_cache)
+    tf_idf_vectorizer = TfidfVectorizer(preprocessor=my_custom_preprocessor, use_idf=True)
+    tf_idf_vectorizer.fit(cleaned_description)
+    return tf_idf_vectorizer
