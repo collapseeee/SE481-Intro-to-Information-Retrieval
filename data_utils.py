@@ -69,6 +69,14 @@ def get_query_map(word_list, data):
                              columns=[' '.join(d) for d in word_list])
     return query_map
 
+# Module 02
+def m2_parse_data_column():
+    cleaned_data = get_and_clean_data()
+    cleaned_data = cleaned_data.apply(lambda s: re.sub(r'[^A-Za-z]', ' ', s))  # Collapse non-alphabets to valid space
+    cleaned_data = cleaned_data.apply(lambda s: re.sub(r'\s+', ' ', s))  # Collapse spaces to valid one
+    tokenized_description = cleaned_data.apply(lambda s: word_tokenize(s)) # Tokenize
+    return tokenized_description
+
 # Module 03
 def create_stem_cache(cleaned_description):
     tokenized_description = cleaned_description.apply(lambda s: word_tokenize(s))
