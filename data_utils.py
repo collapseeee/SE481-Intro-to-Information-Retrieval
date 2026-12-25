@@ -14,7 +14,7 @@ from nltk.stem import PorterStemmer
 
 # Module 01
 BASE_DIR = Path(__file__).resolve().parent
-DEFAULT_DATA_SOURCE = BASE_DIR / 'resource' / 'software_developer_united_states_1971_20191023_1.csv'
+DEFAULT_DATA_SOURCE = BASE_DIR / 'resources' / 'software_developer_united_states_1971_20191023_1.csv'
 DEFAULT_DATA_COLUMN = 'job_description'
 
 def get_and_clean_data(
@@ -28,7 +28,7 @@ def get_and_clean_data(
         alt_path = BASE_DIR / data_source
         if alt_path.exists():
             path = alt_path
-    data = pd.read_csv(path) # 'resource/software_developer_united_states_1971_20191023_1.csv'
+    data = pd.read_csv(path) # 'resources/software_developer_united_states_1971_20191023_1.csv'
     description = data[data_column] # 'job_description'
 
     # Clean the data by removing punctuation => converting to lowercase => removing extra whitespace => removing duplicate
