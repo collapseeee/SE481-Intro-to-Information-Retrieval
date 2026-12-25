@@ -12,6 +12,9 @@ nltk.download('stopwords')
 from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer
 
+def print_divider():
+    print('='*100)
+
 # Module 01
 BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_DATA_SOURCE = BASE_DIR / 'resources' / 'software_developer_united_states_1971_20191023_1.csv'
