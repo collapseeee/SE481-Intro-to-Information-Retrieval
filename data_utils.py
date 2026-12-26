@@ -80,6 +80,31 @@ def m2_parse_data_column():
     tokenized_description = cleaned_data.apply(lambda s: word_tokenize(s)) # Tokenize
     return tokenized_description
 
+def m2_elapsed_experiment_set_specify_input(cleaned_description):
+    print(str(len(cleaned_description)) + ' ')
+    # Limit and clean
+    cleaned_description = pd.Series(cleaned_description).apply(lambda s: re.sub(r'[^A-Za-z]', ' ', s)) # Collapse non-alphabets to valid space
+    cleaned_description = pd.Series(cleaned_description).apply(lambda s: re.sub(r'\s+', ' ', s)) # Collapse spaces to valid one
+
+    # Tokenize
+    tokenized_description = cleaned_description.apply(lambda s: word_tokenize(s))
+
+    # Remove stop words
+    stop_dict = set(stopwords.words())
+    sw_removed_description = tokenized_description.apply(lambda s: [word for word in s if word not in stop_dict])
+    sw_removed_description = sw_removed_description.apply(lambda s: [word for word in s if len(word) > 2])
+
+    # Create stem cache
+    concated = np.unique(np.concatenate([s for s in tokenized_description.values]))
+    stem_cache = {}
+    ps = PorterStemmer()
+    for s in concated:
+        stem_cache[s] = ps.stem(s)
+
+    # Stem
+    stemmed_description = sw_removed_description.apply(lambda s: [stem_cache[w] for w in s])
+    return stemmed_description
+
 # Module 03
 def create_stem_cache(cleaned_description):
     tokenized_description = cleaned_description.apply(lambda s: word_tokenize(s))
